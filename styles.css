@@ -1,0 +1,629 @@
+:root {
+  --bg: #111111;
+  --surface: #1a1a1a;
+  --surface-soft: #202020;
+  --text: #ededed;
+  --muted: #b5b5b5;
+  --line: #313131;
+  --accent: #adff2f;
+  --accent-soft: rgba(173, 255, 47, 0.14);
+  --warn: #ffd470;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Space Grotesk", sans-serif;
+  background: radial-gradient(circle at 10% -20%, #2a2a2a, transparent 45%),
+    radial-gradient(circle at 100% 0%, #1f2c0f, transparent 35%),
+    linear-gradient(160deg, #141414, #0d0d0d);
+}
+
+.page-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 90% -15%, rgba(173, 255, 47, 0.13), transparent 42%),
+    radial-gradient(circle at -20% 100%, rgba(173, 255, 47, 0.07), transparent 45%);
+}
+
+.invoice-sheet {
+  width: min(1180px, 94%);
+  margin: 2rem auto;
+  display: grid;
+  gap: 1rem;
+  position: relative;
+}
+
+.card {
+  background: linear-gradient(175deg, #1e1e1e, #171717);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.2rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  padding: 0;
+}
+
+.brand-side,
+.invoice-side {
+  padding: 1.6rem;
+}
+
+.brand-side {
+  background: #050505;
+  border-right: 1px solid #1f1f1f;
+}
+
+.brand {
+  margin: 0;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: clamp(2.2rem, 4.2vw, 4.2rem);
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+}
+
+.brand sup {
+  color: var(--accent);
+  font-size: 0.5em;
+  vertical-align: super;
+}
+
+.c3-link,
+.c3-link:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+.c3-link:hover,
+.c3-link:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.brand-link {
+  display: inline-block;
+}
+
+.tag {
+  margin: 0.35rem 0 0;
+  color: var(--accent);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.invoice-side {
+  background: #060606;
+  text-align: right;
+  display: grid;
+  align-content: center;
+  justify-items: end;
+  gap: 0.8rem;
+}
+
+.invoice-side h2 {
+  margin: 0;
+  color: var(--accent);
+  font-family: "Chakra Petch", sans-serif;
+  font-size: clamp(2rem, 4vw, 3.6rem);
+}
+
+.status {
+  border: 1px solid #4f7818;
+  color: var(--accent);
+  background: rgba(173, 255, 47, 0.1);
+  padding: 0.45rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+}
+
+.meta article {
+  background: var(--surface-soft);
+  border: 1px solid #2b2b2b;
+  border-radius: 8px;
+  padding: 0.9rem;
+}
+
+.meta h3,
+.project-strip h3,
+.section-title,
+.sign-grid h3 {
+  margin: 0 0 0.5rem;
+  font-family: "Chakra Petch", sans-serif;
+}
+
+.meta p {
+  margin: 0.28rem 0;
+}
+
+.label {
+  margin: 0 0 0.45rem;
+  color: #95bf59;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px dashed #3a3a3a;
+  font-size: 0.95rem;
+}
+
+.detail-row:last-of-type {
+  border-bottom: 0;
+}
+
+.gst-note {
+  margin-top: 0.6rem;
+  border: 1px solid #8a6d2f;
+  color: #ffe2a8;
+  background: rgba(255, 212, 112, 0.13);
+  border-radius: 4px;
+  padding: 0.45rem;
+  font-size: 0.88rem;
+}
+
+.project-strip {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  background: #080808;
+  border: 1px solid #212121;
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 0.95rem 1.1rem;
+}
+
+.project-strip p,
+.project-strip h3,
+.project-strip small,
+.small {
+  margin: 0;
+}
+
+.dot {
+  width: 0.56rem;
+  height: 0.56rem;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  margin-right: 0.4rem;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 1.04rem;
+}
+
+.section-title span {
+  display: inline-grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid #3b3b3b;
+  background: #0f0f0f;
+  color: var(--accent);
+  border-radius: 4px;
+  font-size: 0.88rem;
+}
+
+.highlight-box {
+  margin-top: 1rem;
+  background: var(--accent-soft);
+  border: 1px solid #568a16;
+  color: #d9f8b7;
+  border-radius: 6px;
+  padding: 0.85rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid #333;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 900px;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #2e2e2e;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #0f0f0f;
+  color: #bbdd87;
+  font-size: 0.8rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+tbody tr:nth-child(even) {
+  background: #1c1c1c;
+}
+
+.warn-text {
+  margin: 0.8rem 0 0;
+  color: #ffdca0;
+  font-size: 0.92rem;
+}
+
+.totals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7rem;
+}
+
+.totals-grid div {
+  background: #1f1f1f;
+  border: 1px solid #2f2f2f;
+  border-radius: 7px;
+  padding: 0.8rem;
+}
+
+.totals-grid p,
+.totals-grid b {
+  margin: 0;
+  display: block;
+}
+
+.totals-grid b {
+  margin-top: 0.38rem;
+  color: var(--accent);
+}
+
+.totals-grid .grand {
+  border-color: #5f8f1a;
+  background: rgba(173, 255, 47, 0.08);
+}
+
+.totals-note {
+  margin-top: 0.85rem;
+}
+
+.milestones {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.milestones article {
+  background: #1f1f1f;
+  border: 1px solid #2f2f2f;
+  border-radius: 8px;
+  padding: 0.9rem;
+}
+
+.milestones h3 {
+  margin: 0 0 0.4rem;
+  color: var(--accent);
+  font-family: "Chakra Petch", sans-serif;
+}
+
+.milestones p {
+  margin: 0 0 0.5rem;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.clean-list {
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.clean-list li {
+  margin: 0.4rem 0;
+}
+
+.clean-list.compact li {
+  margin: 0.32rem 0;
+}
+
+.sign-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.sign-grid article {
+  background: #1f1f1f;
+  border: 1px solid #2f2f2f;
+  border-radius: 8px;
+  padding: 0.9rem;
+}
+
+.signature-text {
+  margin: 0.2rem 0 0.35rem;
+  font-family: "Great Vibes", cursive;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.is-hidden {
+  display: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+  transform: none;
+  box-shadow: none;
+}
+
+.doc-footer {
+  margin-top: 0.95rem;
+  border-top: 1px solid #303030;
+  padding-top: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+button {
+  border: 0;
+  background: var(--accent);
+  color: #121212;
+  font-family: "Chakra Petch", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  border-radius: 5px;
+  padding: 0.78rem 1.15rem;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 20px rgba(173, 255, 47, 0.28);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: rise 520ms ease forwards;
+}
+
+.reveal:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.reveal:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.reveal:nth-child(4) {
+  animation-delay: 170ms;
+}
+
+.reveal:nth-child(5) {
+  animation-delay: 220ms;
+}
+
+.reveal:nth-child(6) {
+  animation-delay: 270ms;
+}
+
+.reveal:nth-child(7) {
+  animation-delay: 320ms;
+}
+
+.reveal:nth-child(8) {
+  animation-delay: 370ms;
+}
+
+.reveal:nth-child(9) {
+  animation-delay: 420ms;
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 980px) {
+  .invoice-sheet {
+    width: min(100%, 96%);
+    margin: 1rem auto;
+    gap: 0.75rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .hero,
+  .meta,
+  .project-strip,
+  .totals-grid,
+  .two-col,
+  .sign-grid,
+  .milestones {
+    grid-template-columns: 1fr;
+  }
+
+  .invoice-side {
+    text-align: left;
+    justify-items: start;
+  }
+
+  .doc-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .section-title {
+    font-size: 0.98rem;
+  }
+
+  .section-title span {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 780px) {
+  .brand {
+    font-size: clamp(1.8rem, 10vw, 2.5rem);
+  }
+
+  .tag {
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+  }
+
+  .invoice-side h2 {
+    font-size: clamp(1.5rem, 9vw, 2.2rem);
+  }
+
+  .status {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+  }
+
+  .table-wrap {
+    overflow: visible;
+    border: 0;
+  }
+
+  table {
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    clip: rect(0 0 0 0);
+    overflow: hidden;
+  }
+
+  tbody tr {
+    display: block;
+    margin-bottom: 0.75rem;
+    background: #1c1c1c;
+    border: 1px solid #2f2f2f;
+    border-radius: 8px;
+    padding: 0.55rem 0.7rem;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #1c1c1c;
+  }
+
+  td {
+    display: block;
+    border: 0;
+    padding: 0.5rem 0 0.5rem 45%;
+    position: relative;
+    min-height: 2rem;
+  }
+
+  td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    top: 0.52rem;
+    width: 40%;
+    color: #a9cf6b;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.25;
+  }
+
+  td:first-child {
+    font-weight: 700;
+    color: #e8f4d0;
+  }
+
+  .totals-grid div,
+  .milestones article,
+  .sign-grid article,
+  .meta article {
+    padding: 0.8rem;
+  }
+
+  .doc-footer button,
+  button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-side,
+  .invoice-side {
+    padding: 1.05rem;
+  }
+
+  .card {
+    padding: 0.85rem;
+  }
+
+  .section-title {
+    font-size: 0.9rem;
+    line-height: 1.3;
+  }
+
+  .label {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+  }
+
+  td {
+    padding-left: 43%;
+    font-size: 0.92rem;
+  }
+
+  td::before {
+    width: 39%;
+    font-size: 0.68rem;
+  }
+}
